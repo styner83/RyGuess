@@ -1,0 +1,451 @@
+:root {
+  --pink-50:  #fdf2f8;
+  --pink-100: #fce7f3;
+  --pink-200: #fbcfe8;
+  --pink-300: #f9a8d4;
+  --pink-400: #f472b6;
+  --pink-500: #ec4899;
+  --pink-600: #db2777;
+  --pink-700: #be185d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pink-100);
+  background-image:
+    radial-gradient(ellipse at 15% 15%, #fbcfe8 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, #f9a8d4 0%, transparent 55%);
+}
+
+#app {
+  width: 100%;
+  max-width: 440px;
+  padding: 1rem;
+}
+
+/* ── Card ── */
+.screen {
+  background: white;
+  border-radius: 28px;
+  padding: 2rem 1.75rem;
+  box-shadow:
+    0 4px 6px rgba(236, 72, 153, 0.08),
+    0 12px 40px rgba(236, 72, 153, 0.18);
+  border: 2.5px solid var(--pink-200);
+  text-align: center;
+}
+
+/* ── Tablet (portrait & small landscape) ── */
+@media (max-width: 700px) {
+  #app {
+    max-width: 100%;
+    padding: 1.25rem 1rem;
+    /* let the card fill available vertical space */
+    min-height: calc(100dvh - 2.5rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    flex: 1;
+    border-radius: 22px;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* push history to fill vertical room on turn screen */
+  .turn-screen .history {
+    max-height: none;
+    flex: 1;
+  }
+}
+
+/* ── Phone (true fullscreen) ── */
+@media (max-width: 480px) {
+  body {
+    align-items: stretch;
+  }
+
+  #app {
+    padding: 0;
+    min-height: 100dvh;
+  }
+
+  .screen {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    /* keep the pink gradient as the background instead of flat white */
+    background: transparent;
+    padding: 2rem 1.25rem;
+    min-height: 100dvh;
+  }
+
+  /* on phone, white cards for interior elements stand out better */
+  .rules,
+  .guess-row,
+  .result-box.miss.revealed {
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  .digit-input {
+    width: 56px;
+    height: 64px;
+    font-size: 1.75rem;
+  }
+
+  .game-title {
+    font-size: 3rem;
+  }
+
+  .turn-screen .history {
+    max-height: none;
+    flex: 1;
+  }
+}
+
+/* ── Typography ── */
+.game-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.5rem;
+  color: var(--pink-600);
+  line-height: 1;
+  margin: 0.25rem 0;
+  text-shadow: 3px 3px 0 var(--pink-200);
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--pink-700);
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--pink-500);
+  font-weight: 700;
+  margin: 0.4rem 0 1.2rem;
+}
+
+.rules {
+  background: var(--pink-50);
+  border: 1.5px solid var(--pink-200);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: var(--pink-700);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.instruction {
+  color: var(--pink-600);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0.6rem 0 0.25rem;
+}
+
+/* ── Bows ── */
+.bows {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin: 0.3rem 0;
+}
+.bows.big {
+  font-size: 2.4rem;
+}
+.bow-small {
+  font-size: 1.1rem;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  margin-top: 1.2rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+  box-shadow: 0 4px 14px rgba(219, 39, 119, 0.45);
+  letter-spacing: 0.01em;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.5);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(219, 39, 119, 0.4);
+}
+.btn:disabled {
+  background: var(--pink-200);
+  color: var(--pink-400);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Digit boxes ── */
+.digit-boxes {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  margin: 1.2rem 0 0.5rem;
+}
+
+.digit-input {
+  width: 62px;
+  height: 72px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  border: 3px solid var(--pink-300);
+  border-radius: 14px;
+  color: var(--pink-700);
+  font-family: 'Nunito', sans-serif;
+  background: var(--pink-50);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  /* password ● centering */
+  letter-spacing: 0.05em;
+}
+.digit-input:focus {
+  border-color: var(--pink-500);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+}
+.digit-input.filled {
+  border-color: var(--pink-400);
+  background: white;
+}
+
+/* ── Turn screen header ── */
+.turn-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+/* ── Guess history ── */
+.history {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.history::-webkit-scrollbar {
+  width: 5px;
+}
+.history::-webkit-scrollbar-thumb {
+  background: var(--pink-300);
+  border-radius: 10px;
+}
+
+.no-history {
+  color: var(--pink-300);
+  font-size: 0.9rem;
+  font-style: italic;
+  padding: 0.5rem 0;
+}
+
+.guess-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--pink-50);
+  border: 1.5px solid var(--pink-100);
+  border-radius: 12px;
+  padding: 0.5rem 0.65rem;
+}
+
+.guess-idx {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pink-300);
+  min-width: 24px;
+}
+
+.guess-digit-row {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.gh-digit {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+.gh-digit.hit {
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+  color: white;
+  box-shadow: 0 2px 8px rgba(219, 39, 119, 0.4);
+}
+.gh-digit.miss {
+  background: var(--pink-100);
+  color: var(--pink-300);
+  border: 2px solid var(--pink-200);
+}
+
+.hit-count {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--pink-600);
+  min-width: 30px;
+  text-align: right;
+}
+
+/* ── Handoff screen ── */
+.handoff-screen h2 {
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0.8rem;
+}
+.handoff-player {
+  font-family: 'Pacifico', cursive;
+  font-size: 2rem;
+  color: var(--pink-500);
+  margin: 0.2rem 0 0.5rem;
+}
+.handoff-message {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pink-700);
+  margin-bottom: 0.4rem;
+}
+.handoff-hint {
+  font-size: 0.85rem;
+  color: var(--pink-400);
+  font-style: italic;
+}
+
+/* ── Win screen ── */
+.win-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.8rem;
+  color: var(--pink-600);
+  text-shadow: 3px 3px 0 var(--pink-200);
+  margin: 0.5rem 0 0.3rem;
+}
+.win-subtitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pink-500);
+  margin-bottom: 0.5rem;
+}
+.confetti-bow {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+
+/* ── Setup screen ── */
+.setup-screen h2 {
+  margin: 0.5rem 0 0;
+}
+
+/* ── Result screen ── */
+.result-screen h2 {
+  margin-bottom: 0.1rem;
+}
+
+.result-boxes {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  margin: 1.1rem 0 0.8rem;
+}
+
+.result-box {
+  width: 66px;
+  height: 78px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+
+.result-box.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.result-box.hit.revealed {
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+  color: white;
+  box-shadow: 0 4px 18px rgba(219, 39, 119, 0.55);
+  animation: pop 0.28s ease-out forwards;
+}
+
+.result-box.miss.revealed {
+  background: var(--pink-50);
+  border: 2px solid var(--pink-200);
+  color: var(--pink-300);
+}
+
+.result-digit {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.slot-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.result-message {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin: 0.4rem 0 0;
+  min-height: 1.4em;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
